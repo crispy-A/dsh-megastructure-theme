@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Megastructure art theme",
+    "description": "Turns DSH into a deep-space observation deck: a Dreamina-generated moss-covered lunar ring rises over cobalt ridges and a green valley, with a pale monolith on the ridge. The interface takes on ink-blue surfaces, lunar-white type, cobalt light, and a lichen-green signal. Adds the Megastructure art theme layer over the Dark appearance and a switch in Settings → General. The theme turns on after installation. Use the switch, or choose Light or System in Appearance, to restore your previous look; the choice is remembered. Disabling the bundle removes the theme and its artwork.",
+    "detail": "docs/DETAIL.md"
+  }
+}

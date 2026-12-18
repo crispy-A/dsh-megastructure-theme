@@ -1,0 +1,74 @@
+{
+  "job": "megastructure-background-redesign-2026-12-18",
+  "goal": "Redesign the DSH theme background; keep the megastructure concept and palette; more lichen green; use the Dreamina CLI for generation.",
+  "canvas": {
+    "projectId": "f38e555a-0dce-4b74-b832-727208b128ad",
+    "name": "巨构艺术 · 绿谷月环",
+    "webUrl": "https://jimeng.jianying.com/ai-tool/ai-canvas/f38e555a-0dce-4b74-b832-727208b128ad"
+  },
+  "tool": "dreamina-canvas CLI",
+  "model": "seedream_5.0_lite",
+  "settings": {
+    "ratio": "16:9",
+    "resolution": "2K",
+    "outputCount": 1
+  },
+  "steps": [
+    {
+      "stage": "composition",
+      "mode": "t2i",
+      "nodeId": "node_9qhax080sd",
+      "submitId": "51ea9e77-9b8f-4560-b26c-d34a65ea4b0b",
+      "resourceId": "f7efcd24-c036-4ee2-8d00-d1feed9c3e10",
+      "status": "succeeded",
+      "size": [
+        2560,
+        1440
+      ],
+      "disposition": "superseded: composition good, teal/cyan cast too strong"
+    },
+    {
+      "stage": "green recolor",
+      "mode": "i2i",
+      "nodeId": "node_p8dqwqyvyx",
+      "submitId": "37124e85-1828-4289-b20f-cd7cf95c3297",
+      "resourceId": "725f5c51-1364-4292-878c-200e31cd81ea",
+      "referenceResourceId": "e9cc88b1-2cfc-4abd-8238-23bbac87a7cc",
+      "status": "succeeded",
+      "size": [
+        2560,
+        1440
+      ],
+      "disposition": "selected; cropped and color-graded for the DSH theme"
+    }
+  ],
+  "watermarkCleanup": {
+    "cropBox": [
+      280,
+      0,
+      2560,
+      1280
+    ],
+    "originalSize": [
+      2560,
+      1440
+    ],
+    "cleanSize": [
+      2280,
+      1280
+    ],
+    "method": "crop away AI生成 badge (upper-left) and 即梦AI mark (lower-right); no watermark remains in final"
+  },
+  "artifacts": {
+    "finalGradedPng": {
+      "path": "docs/design/background-megastructure-green.png",
+      "sha256": "d2bfb9c8872b8aef6948ae0bcfa41b4b57038b2e0e256e1df70aee0b07fbdae3"
+    },
+    "embeddedWebp": {
+      "path": "docs/design/background-megastructure-green.webp",
+      "sha256": "1503b675994bd6d33256fe9a1209c7573e28f5b77adeb01d06fe4a92b135d130",
+      "bytes": 244672
+    }
+  },
+  "note": "The raw generation (with platform marks) and the ungraded clean crop are kept in the author workspace, not in this repository. This repo contains the final graded art and the embedded WebP."
+}

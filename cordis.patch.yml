@@ -1,0 +1,3 @@
+- insert:
+    - id: megastructure-theme
+      name: '@local/dsh-megastructure-theme'
