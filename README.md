@@ -1,6 +1,6 @@
 # 巨构艺术主题 · Megastructure art theme for DeepSeek Harness
 
-![巨构艺术主题预览：苔覆月环、钴蓝群山与苔绿山谷上叠着一枚玻璃 composer](docs/preview.svg)
+![巨构艺术主题：插件详情页中的苔覆月环、钴蓝群山与苔绿山谷](docs/images/detail.jpg)
 
 > **苔覆月环从钴蓝群山与苔绿山谷之间升起，把 DSH 变成一座深空观测站。**
 
@@ -49,6 +49,8 @@ git clone https://github.com/crispy-A/dsh-megastructure-theme.git
 **Plugins 页面也沿用压暗后的绘景与侧栏氛围：**
 
 ![Plugins 页面](docs/images/plugins.jpg)
+
+插件详情中的 640×300 单图预览（真实背景 + 矢量 composer 采样）见 [docs/preview.svg](docs/preview.svg)。
 
 ## 背景与设计
 
