@@ -69,7 +69,7 @@
 
 ## 会话绘景：苔覆月环 · 绿谷
 
-背景使用 **即梦 CLI** 生成，是主题中唯一的大幅位图资产；它嵌在 `client.js` 的 data URI 中，不请求外部资源。
+背景使用 **即梦 CLI** 生成，是主题中最大的位图资产；它与指令台星图一起嵌在 `client.js` 的 data URI 中，不请求外部资源。
 
 ![苔覆月环 · 绿谷](design/background-megastructure-green.webp)
 
