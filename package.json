@@ -1,8 +1,8 @@
 {
   "name": "@local/dsh-megastructure-theme",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Megastructure art theme for DeepSeek Harness: a Dreamina-generated, moss-covered lunar ring over cobalt ridges and a greener lichen valley, with ink-blue surfaces.",
+  "description": "Megastructure art theme for DeepSeek Harness: a Dreamina-generated moss-covered lunar ring, ink-blue surfaces and an observation-console composer with a star-chart inset.",
   "homepage": "https://github.com/crispy-A/dsh-megastructure-theme#readme",
   "repository": {
     "type": "git",

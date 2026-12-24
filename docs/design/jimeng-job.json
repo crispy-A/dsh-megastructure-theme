@@ -1,6 +1,6 @@
 {
-  "job": "megastructure-background-redesign-2026-12-18",
-  "goal": "Redesign the DSH theme background; keep the megastructure concept and palette; more lichen green; use the Dreamina CLI for generation.",
+  "job": "megastructure-theme-dreamina-assets",
+  "goal": "Create the Dreamina-generated visual assets for the Megastructure DSH theme: the greener lunar-ring valley backdrop and the star-chart/moss-ridge inset for the observation-console composer. Palette, concept and green emphasis follow the theme; the CLI only supplies the art.",
   "canvas": {
     "projectId": "f38e555a-0dce-4b74-b832-727208b128ad",
     "name": "巨构艺术 · 绿谷月环",
@@ -70,5 +70,54 @@
       "bytes": 244672
     }
   },
-  "note": "The raw generation (with platform marks) and the ungraded clean crop are kept in the author workspace, not in this repository. This repo contains the final graded art and the embedded WebP."
+  "note": "The raw generations (with platform marks) and intermediate crops are kept in the author workspace. This repository contains the final assets and the public generation records. Background: original 2560x1440 → cropped left 280 px / bottom 160 px → graded to the ink/cobalt/lunar/lichen palette → 2280x1280 WebP. Composer inset: original 3024x1296 → cropped top 140 px to remove the 即梦 AI生成 badge → 3024x1156 clean PNG → 1600x612 WebP; darkness in the card comes from a CSS tint, not pixel grading.",
+  "composerInset": {
+    "role": "star-chart and moss-ridge inset for the composer console card",
+    "date": "2026-12-24",
+    "mode": "t2i",
+    "model": "seedream_5.5",
+    "settings": {
+      "ratio": "21:9",
+      "resolution": "2K",
+      "outputCount": 1
+    },
+    "nodeId": "node_aa2g2v5pge",
+    "submitId": "1f014012-fc5f-4d36-850a-ab176838fc81",
+    "resourceId": "d33624d1-4d7c-46fc-9945-5837488c50e4",
+    "status": "succeeded",
+    "size": [
+      3024,
+      1296
+    ],
+    "cleanup": {
+      "cropBox": [
+        0,
+        140,
+        3024,
+        1296
+      ],
+      "reason": "crop off the 即梦 AI生成 badge in the upper-left; no other platform mark was observed",
+      "cleanSize": [
+        3024,
+        1156
+      ]
+    },
+    "artifacts": {
+      "cleanPng": {
+        "path": "docs/design/composer-inset-clean.png",
+        "sha256": "4e0fbae5df94667c864918d619696085c30cb2669a1cedfea0823e2f421f5312"
+      },
+      "embeddedWebp": {
+        "path": "docs/design/composer-inset.webp",
+        "sha256": "2725d97aba349f6d2e1a532c5eaae26c8b2ab235d6c42c84daab1e3dd82bf360",
+        "bytes": 67032,
+        "size": [
+          1600,
+          612
+        ]
+      }
+    },
+    "use": "embedded in client.js as COMPOSER_DATA_URI and shown as the composer card background under a CSS ink tint scrim; AI-generated artwork",
+    "aiProvenance": "Generated with the Dreamina CLI (即梦), Seedream 5.5, 21:9, 2K. Platform badge cropped off. No reference image used for this node."
+  }
 }

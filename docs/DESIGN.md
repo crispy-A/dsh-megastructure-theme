@@ -1,7 +1,7 @@
 # 设计档案 · 巨构艺术 / MEGASTRUCTURE — LUNAR GATE
 
 > DeepSeek Harness 主题 · 设计说明与实现记录  
-> 适用 DSH `0.3.0-rc.3`
+> 适用 DSH `0.3.0-rc.5`
 
 把 DSH 从一间明亮的工具房，改造成一座**深空观测站**：巨大的苔覆月环从钴蓝群山与苔绿山谷之间升起，山脊托起一枚小小的月白碑标。界面退到低照度，让尺度、光与静默成为主角。
 
@@ -118,6 +118,27 @@
 
 ![设置 → 通用 中的巨构艺术行](images/settings.jpg)
 
+### 对话输入框 · 观测指令台
+
+用户要求继续做一套符合当前主题的对话输入框样式，并允许继续调用即梦 CLI。输入框的宿主行为（输入、附件、权限、模型、发送 / 停止、键盘与读屏语义）全部保留；观测指令台只是 CSS 造型加一个负责装饰读头的 slot 组件。
+
+![观测指令台：待命状态](images/composer.jpg)
+
+**造型**
+
+- **卡体**：沿用宿主的 `[data-composer-card]`，加 1 px 透明边框与 `border-box` 渐变描边（左上月白/钴蓝 → 右下苔绿），内部用 `padding-box` 叠的墨蓝渐变压在星图嵌画上。卡片外仍有柔和落影；聚焦时加一层钴蓝光晕，顶部发丝线由 72% 提到 100%。
+- **读头**：`conversation.input.overlay` 中渲染一条高 30 px 的装饰 rail：左侧小月环 + `DECK 01 — 观测指令台`（英文 `DECK 01 — OBSERVATION CONSOLE`），右侧五根刻度 + 苔绿点 + `星图 01`（英文 `CHART 01`）。文案只做舱位与星图编号，不伪装成链路状态；`LUNAR GATE` 只留在下方 dock 签名，避免重复。读头与四角定位括号全都 `aria-hidden="true"`、`pointer-events:none`。
+- **主操作**：发送 / 停止按钮改成月白发光珠 —— 浅月白径向渐变、深墨图标（对比度约 **14.7:1**），外圈月白描边与钴蓝光晕；idle 时继承宿主 `:disabled` 的压低透明度，输入文字后点亮，生成中显示深墨停止方块。`+` 附件按钮改成带环形描边的暗钴蓝珠。模型、权限等控件保持宿主样式，只随同一张卡片。
+- **文字**：输入区左右内边距对齐读头（20 px），占位文字改为 `label-tertiary`；**不固定字号**，继续跟随用户的 DSH 字体大小偏好（已在 12 px 下检查）。工具栏上方用一条低对比度渐隐细线与输入区分开。
+- **范围守卫**：所有改变都挂在 `body[data-dsh-megastructure] [data-composer-card]:has(.mg-console-rail)` 上。主题关闭或没有 rail 的卡片（例如无工作区触发态）保持宿主原样；`prefers-reduced-motion: reduce` 下关闭全部新增过渡。
+- **宿主选择器**：优先使用 `[data-composer-card]`、`[data-composer-input]`、`[data-composer-placeholder]`、`[data-input-scroll]` 等数据属性；主操作按钮用 `button[aria-busy]:not([aria-haspopup])` 精确命中，避免把同样带 `aria-busy="false"` 的模型触发器一起点上月白（这是开发中实际踩到并修掉的 bug）。
+
+**即梦嵌画：指令台星图**
+
+- 在同一画布新增 t2i 节点 `node_aa2g2v5pge`（Seedream 5.5，21:9 / 2K）：深墨蓝玻璃底的深空仪器面板，右侧是极细的星盘弧线、同心刻度与星点，右下是一段被月白照亮的苔绿山脊和一枚小月牙；无文字、无 UI 控件、无中心主体。任务 `succeeded`，原始 3024 × 1296。
+- 裁去上缘 140 px，移除左上角的 `AI生成` 标记（右下未见其它平台标记），得到 3024 × 1156 的干净版；**不再做像素调色**，压成 1600 × 612、约 67 KB 的 WebP 后以 data URI 内嵌为 `COMPOSER_DATA_URI`。界面里出现的较暗对比度来自 CSS 墨色叠层，而非修改原画颜色。
+- 生成身份、裁切与资源哈希在 [jimeng-job.json](design/jimeng-job.json) 的 `composerInset` 中；成稿见 [composer-inset-clean.png](design/composer-inset-clean.png) 与 [composer-inset.webp](design/composer-inset.webp)。
+
 ### 日常细节
 
 - 底部签名为 `月环观测站 / LUNAR GATE 01`（英文 `LUNAR GATE OBSERVATORY / 01`），两侧细线由带绿芯的小环收束；核心有 4.8 秒缓慢呼吸，`prefers-reduced-motion: reduce` 下关闭。
@@ -129,32 +150,32 @@
 - 主题以深色外观为基础，启用时「外观」中保持选中 **Dark**。
 - **设置 → 通用 → 巨构艺术** 开关：关掉会恢复启用前的内置外观，并记住选择。
 - 在「外观」中选择 **Light** 或 **System** 会退出主题；选择 **Dark** 则保持主题。之后可在「巨构艺术」行重新启用。
-- 停用或卸载 bundle 会移除主题、背景与氛围图形。
+- 停用或卸载 bundle 会移除主题、背景、观测指令台与氛围图形；关闭主题后输入框立即回到宿主默认样式（已截图验证）。
 - 当前为纯深色主题；未制作浅色版本。会话页的绘景只在会话根显示，设置页与 Plugins 使用压暗版本。
-- 已在 Windows 上的 DSH `0.3.0-rc.3` 验证：中英文、刷新、Light 回退、停用/重启用与设置行键盘语义。
+- 已在 Windows 上的 DSH `0.3.0-rc.5` 验证：中英文、刷新、外观回退、停用/重启用、设置行键盘语义，以及输入框的待命 / 输入中 / 生成中状态。
 
 ## 仓库结构
 
 ```text
 .
-├─ client.js                 Client 插件：242 个 token、内嵌背景、设置行、dock 签名、状态守卫
+├─ client.js                 Client 插件：242 个 token、内嵌绘景、设置行、观测指令台、dock 签名、状态守卫
 ├─ index.js                  Host 侧空实现（主题全部在 Client 层）
 ├─ cordis.patch.yml          bundle 插入声明
-├─ package.json              @local/dsh-megastructure-theme@1.0.0
+├─ package.json              @local/dsh-megastructure-theme@1.1.0
 ├─ icon.svg                  36×36 插件图标
 ├─ locale/en.json · zh.json  插件标题、描述与详情入口
 ├─ docs/
 │  ├─ DETAIL.md · DETAIL.zh.md   插件详情页（单图文档）
 │  ├─ preview.svg                 640×300 功能预览：真实背景 + 矢量 composer 采样
 │  ├─ DESIGN.md                   本文件
-│  ├─ images/                     设置、Plugins、插件详情截图
-│  └─ design/                     最终背景 PNG / WebP 与即梦生成记录
+│  ├─ images/                     设置、Plugins、插件详情与输入框截图
+│  └─ design/                     最终背景、指令台星图与即梦生成记录
 └─ README.md
 ```
 
 ## 说明与来源
 
 - 界面与矢量图形（月环徽章、图标、旧版矢量背景、预览叠加层）为本项目原创；预览与插件图标不依赖网络字体。
-- 会话背景由即梦 CLI 生成；原始生成图与裁切未调色稿保留在作者工作区，仓库只放裁切调色后的成稿与公开生成记录。
+- **AI 生成披露**：会话背景由即梦 CLI 的 Seedream 5.0 Lite 生成（16:9 / 2K）；指令台嵌画由即梦 CLI 的 Seedream 5.5 生成（21:9 / 2K）。平台标记均已裁去，最终界面只使用处理后的成稿；原始未处理稿留在作者工作区，生成身份与裁切记录在 [jimeng-job.json](design/jimeng-job.json)。
 - 配色参考了用户提供的参考画面；该参考图不随仓库分发。
 - 本仓库未附 LICENSE 文件；如需复用，请先与仓库作者联系。
